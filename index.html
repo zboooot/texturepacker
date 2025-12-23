@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texture Packer - 序列帧合成工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Texture Packer</h1>
+            <p class="subtitle">序列帧合成工具 - Unity特效贴图制作</p>
+        </header>
+
+        <div class="main-content">
+            <!-- 左侧控制面板 -->
+            <aside class="control-panel">
+                <section class="upload-section">
+                    <h2>图片上传</h2>
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="fileInput" multiple accept="image/*" hidden>
+                        <div class="upload-placeholder">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p>点击或拖拽图片到此处</p>
+                            <small>支持多张图片上传</small>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="uploadBtn">选择文件</button>
+                </section>
+
+                <section class="settings-section">
+                    <h2>打包设置</h2>
+
+                    <div class="setting-group">
+                        <label for="gridColumns">列数（0=自动）</label>
+                        <input type="number" id="gridColumns" value="0" min="0" max="16">
+                    </div>
+
+                    <div class="setting-group">
+                        <label for="gridRows">行数（0=自动）</label>
+                        <input type="number" id="gridRows" value="0" min="0" max="16">
+                    </div>
+
+                    <div class="setting-group">
+                        <label for="padding">图片间距 (px)</label>
+                        <input type="number" id="padding" value="2" min="0" max="20">
+                    </div>
+
+                    <button class="btn btn-success" id="packBtn" disabled>开始打包</button>
+                </section>
+
+                <section class="export-section">
+                    <h2>导出</h2>
+                    <div class="export-buttons">
+                        <button class="btn btn-info" id="exportPngBtn" disabled>导出PNG</button>
+                        <button class="btn btn-info" id="exportJsonBtn" disabled>导出JSON</button>
+                        <button class="btn btn-primary" id="exportAllBtn" disabled>导出全部</button>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- 右侧预览区域 -->
+            <main class="preview-area">
+                <div class="preview-header">
+                    <h2>预览</h2>
+                    <div class="preview-info">
+                        <span id="atlasSize">尺寸: 0 x 0</span>
+                        <span id="imageCount">图片: 0</span>
+                        <span id="efficiency">利用率: 0%</span>
+                    </div>
+                </div>
+
+                <div class="canvas-container">
+                    <canvas id="previewCanvas"></canvas>
+                    <div class="empty-state" id="emptyState">
+                        <p>等待图片上传...</p>
+                    </div>
+                </div>
+
+                <!-- 图片列表 -->
+                <div class="image-list-container">
+                    <h3>已加载图片 <span id="listCount">(0)</span></h3>
+                    <div class="image-list" id="imageList"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="packer.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
